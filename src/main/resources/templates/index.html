@@ -35,12 +35,30 @@
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
     <div class="container">
         <a class="navbar-brand fw-bold" th:href="@{/}">VKU FASHION</a>
-        <form class="d-flex ms-auto" th:action="@{/}" method="get">
+        <form class="d-flex ms-auto me-2" th:action="@{/}" method="get">
             <input class="form-control form-control-sm me-2" type="search" name="keyword"
                    th:value="${keyword}" placeholder="Tìm kiếm quần áo...">
             <button class="btn btn-outline-light btn-sm" type="submit">Tìm</button>
         </form>
-        <a class="btn btn-warning btn-sm fw-semibold ms-2" th:href="@{/gio-hang}">Giỏ hàng</a>
+
+        <div class="d-flex align-items-center gap-2">
+            <a class="btn btn-warning btn-sm fw-semibold" th:href="@{/gio-hang}">Giỏ hàng</a>
+
+            <!-- Chưa đăng nhập -->
+            <th:block th:if="${session.USER_LOGIN == null}">
+                <a class="btn btn-outline-light btn-sm" th:href="@{/dang-nhap}">Đăng nhập</a>
+                <a class="btn btn-light btn-sm fw-semibold" th:href="@{/dang-ky}">Đăng ký</a>
+            </th:block>
+
+            <!-- Đã đăng nhập -->
+            <th:block th:if="${session.USER_LOGIN != null}">
+                <a th:if="${session.USER_LOGIN.vaiTro == 'ADMIN'}"
+                   class="btn btn-info btn-sm fw-semibold" th:href="@{/admin}">Quản trị</a>
+                <span class="text-light small ms-1"
+                      th:text="'Chào, ' + ${session.USER_LOGIN.hoTen ?: session.USER_LOGIN.tenDangNhap}"></span>
+                <a class="btn btn-outline-danger btn-sm" th:href="@{/dang-xuat}">Đăng xuất</a>
+            </th:block>
+        </div>
     </div>
 </nav>
 

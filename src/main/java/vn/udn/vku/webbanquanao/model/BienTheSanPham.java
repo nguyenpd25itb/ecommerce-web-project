@@ -2,6 +2,7 @@ package vn.udn.vku.webbanquanao.model;
 
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.ToString;
 
 @Entity
 @Table(name = "bien_the_san_pham")
@@ -18,5 +19,6 @@ public class BienTheSanPham {
 
     @ManyToOne
     @JoinColumn(name = "san_pham_id")
+    @ToString.Exclude
     private SanPham sanPham;
 }

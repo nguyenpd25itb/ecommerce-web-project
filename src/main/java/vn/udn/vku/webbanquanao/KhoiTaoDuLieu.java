@@ -17,9 +17,7 @@ public class KhoiTaoDuLieu implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
-        // Chỉ thêm dữ liệu mẫu nếu database đang trống
         if (taiKhoanRepo.count() == 0) {
-            // 1. Tạo tài khoản Admin và Khách hàng
             TaiKhoan admin = new TaiKhoan();
             admin.setTenDangNhap("admin");
             admin.setMatKhau("123456");
@@ -37,7 +35,6 @@ public class KhoiTaoDuLieu implements CommandLineRunner {
             khach.setVaiTro("KHACH_HANG");
             taiKhoanRepo.save(khach);
 
-            // 2. Tạo danh mục
             DanhMuc aoThun = new DanhMuc();
             aoThun.setTenDanhMuc("Áo Thun");
             danhMucRepo.save(aoThun);
@@ -46,7 +43,6 @@ public class KhoiTaoDuLieu implements CommandLineRunner {
             quanJean.setTenDanhMuc("Quần Jean");
             danhMucRepo.save(quanJean);
 
-            // 3. Tạo sản phẩm mẫu & Size/Màu
             SanPham sp1 = new SanPham();
             sp1.setTenSanPham("Áo Thun Cotton Basic VKU");
             sp1.setGiaBan(199000.0);
@@ -83,6 +79,20 @@ public class KhoiTaoDuLieu implements CommandLineRunner {
             bt3.setMauSac("Xanh Đậm");
             bt3.setSoLuongTon(10);
             bienTheRepo.save(bt3);
+        }
+
+        // Bổ sung thêm danh mục Giày Dép và Phụ Kiện nếu chưa tồn tại
+        themDanhMucNeuChuaCo("Giày Dép");
+        themDanhMucNeuChuaCo("Phụ Kiện");
+    }
+
+    private void themDanhMucNeuChuaCo(String tenDanhMuc) {
+        boolean daCo = danhMucRepo.findAll().stream()
+                .anyMatch(dm -> dm.getTenDanhMuc() != null && dm.getTenDanhMuc().equalsIgnoreCase(tenDanhMuc));
+        if (!daCo) {
+            DanhMuc dm = new DanhMuc();
+            dm.setTenDanhMuc(tenDanhMuc);
+            danhMucRepo.save(dm);
         }
     }
 }

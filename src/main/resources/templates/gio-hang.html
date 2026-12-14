@@ -103,15 +103,20 @@
                 <form th:action="@{/dat-hang}" method="post">
                     <div class="mb-3">
                         <label class="form-label fw-semibold">Họ và tên người nhận</label>
-                        <input type="text" name="hoTenNguoiNhan" class="form-control" required placeholder="Nguyễn Văn A">
+                        <input type="text" name="hoTenNguoiNhan" class="form-control" required
+                               th:value="${session.USER_LOGIN != null ? session.USER_LOGIN.hoTen : ''}"
+                               placeholder="Nguyễn Văn A">
                     </div>
                     <div class="mb-3">
                         <label class="form-label fw-semibold">Số điện thoại</label>
-                        <input type="text" name="soDienThoai" class="form-control" required placeholder="0123456789">
+                        <input type="text" name="soDienThoai" class="form-control" required
+                               th:value="${session.USER_LOGIN != null ? session.USER_LOGIN.soDienThoai : ''}"
+                               placeholder="0123456789">
                     </div>
                     <div class="mb-3">
                         <label class="form-label fw-semibold">Địa chỉ giao hàng</label>
                         <textarea name="diaChiGiaoHang" rows="2" class="form-control" required
+                                  th:text="${session.USER_LOGIN != null ? session.USER_LOGIN.diaChi : ''}"
                                   placeholder="Nhập địa chỉ của bạn"></textarea>
                     </div>
                     <div class="mb-3">

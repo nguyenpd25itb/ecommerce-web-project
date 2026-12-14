@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản Trị Sản Phẩm - VKU Fashion</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
+    <div class="container">
+        <a class="navbar-brand fw-bold" th:href="@{/admin}">VKU ADMIN</a>
+        <div class="d-flex gap-2 ms-3">
+            <a class="btn btn-light btn-sm fw-semibold" th:href="@{/admin/san-pham}">Sản phẩm</a>
+            <a class="btn btn-outline-light btn-sm" th:href="@{/admin/don-hang}">Đơn hàng</a>
+        </div>
+        <div class="ms-auto d-flex gap-2">
+            <a class="btn btn-outline-warning btn-sm" th:href="@{/}">Xem trang bán hàng</a>
+            <a class="btn btn-outline-danger btn-sm" th:href="@{/dang-xuat}">Đăng xuất</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container my-4">
+    <!-- Thống kê nhanh -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm rounded-4 p-3 bg-white">
+                <div class="text-muted small">Doanh thu (Đơn đã giao)</div>
+                <div class="fs-4 fw-bold text-success"
+                     th:text="${#numbers.formatDecimal(tongDoanhThu ?: 0, 0, 'COMMA', 0, 'POINT') + '₫'}">0₫</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm rounded-4 p-3 bg-white">
+                <div class="text-muted small">Tổng số đơn hàng</div>
+                <div class="fs-4 fw-bold text-primary" th:text="${tongDonHang ?: 0}">0</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm rounded-4 p-3 bg-white">
+                <div class="text-muted small">Tổng số sản phẩm</div>
+                <div class="fs-4 fw-bold text-dark" th:text="${tongSanPham ?: 0}">0</div>
+            </div>
+        </div>
+    </div>
+
+    <div th:if="${thongBao}" class="alert alert-success py-2 small" th:text="${thongBao}"></div>
+    <div th:if="${loi}" class="alert alert-danger py-2 small" th:text="${loi}"></div>
+
+    <!-- Quản lý danh mục -->
+    <div class="card border-0 shadow-sm rounded-4 p-4 bg-white mb-4">
+        <h6 class="fw-bold mb-2">Quản Lý Danh Mục</h6>
+        <form th:action="@{/admin/danh-muc/them}" method="post" class="d-flex gap-2 mb-3" style="max-width: 420px;">
+            <input type="text" name="tenDanhMuc" class="form-control form-control-sm" placeholder="Tên danh mục mới..." required>
+            <button type="submit" class="btn btn-dark btn-sm px-3">Thêm</button>
+        </form>
+        <div class="d-flex flex-wrap gap-2">
+            <span th:each="dm : ${danhSachDanhMuc}" class="badge bg-light text-dark border d-inline-flex align-items-center gap-1 py-2 px-3">
+                <span th:text="${dm.tenDanhMuc}">Danh mục</span>
+                <a th:href="@{/admin/danh-muc/xoa/{id}(id=${dm.id})}"
+                   onclick="return confirm('Xóa danh mục này?')"
+                   class="text-danger text-decoration-none fw-bold ms-1">&times;</a>
+            </span>
+        </div>
+    </div>
+
+    <!-- Form thêm sản phẩm mới -->
+    <div class="card border-0 shadow-sm rounded-4 p-4 bg-white mb-4">
+        <h5 class="fw-bold mb-3">Thêm Sản Phẩm Mới</h5>
+        <form th:action="@{/admin/san-pham/them}" method="post">
+            <div class="row g-3 mb-3">
+                <div class="col-md-5">
+                    <label class="form-label small fw-semibold">Tên sản phẩm *</label>
+                    <input type="text" name="tenSanPham" class="form-control form-control-sm" placeholder="VD: Áo Khoác Hoodie" required>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label small fw-semibold">Giá bán (VNĐ) *</label>
+                    <input type="number" name="giaBan" class="form-control form-control-sm" min="0" placeholder="250000" required>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label small fw-semibold">Danh mục</label>
+                    <select name="danhMucId" class="form-select form-select-sm">
+                        <option th:each="dm : ${danhSachDanhMuc}"
+                                th:value="${dm.id}" th:text="${dm.tenDanhMuc}"></option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                    <label class="form-label small fw-semibold">Link hình ảnh (URL)</label>
+                    <input type="text" name="hinhAnh" class="form-control form-control-sm" placeholder="https://images.unsplash.com/...">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label small fw-semibold">Mô tả</label>
+                    <input type="text" name="moTa" class="form-control form-control-sm" placeholder="Mô tả ngắn về chất liệu, form dáng...">
+                </div>
+            </div>
+
+            <div class="border-top pt-3 mb-3">
+                <div class="small fw-bold text-secondary mb-2">Phân loại mặc định ban đầu *</div>
+                <div class="row g-2">
+                    <div class="col-md-4">
+                        <input type="text" name="mauSac" class="form-control form-control-sm" placeholder="Màu sắc (VD: Đen)" required>
+                    </div>
+                    <div class="col-md-4">
+                        <input type="text" name="kichThuoc" class="form-control form-control-sm" placeholder="Kích thước (VD: L)" required>
+                    </div>
+                    <div class="col-md-4">
+                        <input type="number" name="soLuongTon" class="form-control form-control-sm" placeholder="Số lượng tồn" min="1" value="10" required>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-dark btn-sm px-4 py-2 fw-semibold">Lưu Sản Phẩm</button>
+        </form>
+    </div>
+
+    <!-- Danh sách sản phẩm -->
+    <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
+        <h5 class="fw-bold mb-3">Danh Sách Sản Phẩm</h5>
+        <div class="table-responsive">
+            <table class="table align-middle small mb-0">
+                <thead class="table-light">
+                <tr>
+                    <th>ID</th>
+                    <th>Sản phẩm</th>
+                    <th>Danh mục</th>
+                    <th>Giá bán</th>
+                    <th class="text-end">Thao tác</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="sp : ${danhSachSanPham}">
+                    <td th:text="${sp.id}">1</td>
+                    <td>
+                        <div class="d-flex align-items-center gap-2">
+                            <img th:src="${#strings.isEmpty(sp.hinhAnh)} ? 'https://via.placeholder.com/60' : ${sp.hinhAnh}"
+                                 style="width:44px; height:44px; object-fit:cover; border-radius:6px;">
+                            <span class="fw-semibold" th:text="${sp.tenSanPham}">Tên SP</span>
+                        </div>
+                    </td>
+                    <td th:text="${sp.danhMuc != null ? sp.danhMuc.tenDanhMuc : '-'}">Danh mục</td>
+                    <td class="fw-bold text-danger"
+                        th:text="${#numbers.formatDecimal(sp.giaBan ?: 0, 0, 'COMMA', 0, 'POINT') + '₫'}">0₫</td>
+                    <td class="text-end">
+                        <a th:href="@{/admin/san-pham/sua/{id}(id=${sp.id})}"
+                           class="btn btn-sm btn-outline-warning text-dark">Sửa</a>
+                        <a th:href="@{/admin/san-pham/{id}/bien-the(id=${sp.id})}"
+                           class="btn btn-sm btn-outline-primary">Size/Kho</a>
+                        <a th:href="@{/admin/san-pham/xoa/{id}(id=${sp.id})}"
+                           onclick="return confirm('Bạn chắc chắn muốn xóa sản phẩm này?')"
+                           class="btn btn-sm btn-outline-danger">Xóa</a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
