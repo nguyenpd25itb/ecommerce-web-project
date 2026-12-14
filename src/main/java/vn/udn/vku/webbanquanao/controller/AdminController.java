@@ -192,4 +192,22 @@ public class AdminController {
         ra.addFlashAttribute("thongBao", "Đã cập nhật trạng thái đơn hàng #" + id);
         return "redirect:/admin/don-hang";
     }
+
+    @PostMapping("/don-hang/cap-nhat-tat-ca")
+    public String capNhatTatCaTrangThai(
+            @RequestParam(name = "donHangIds", required = false) List<Long> donHangIds,
+            @RequestParam(name = "trangThais", required = false) List<String> trangThais,
+            HttpSession session,
+            RedirectAttributes ra
+    ) {
+        if (khongPhaiAdmin(session)) return "redirect:/dang-nhap";
+
+        if (donHangIds != null && trangThais != null && donHangIds.size() == trangThais.size()) {
+            for (int i = 0; i < donHangIds.size(); i++) {
+                donHangService.capNhatTrangThai(donHangIds.get(i), trangThais.get(i));
+            }
+            ra.addFlashAttribute("thongBao", "Đã lưu cập nhật trạng thái cho tất cả đơn hàng!");
+        }
+        return "redirect:/admin/don-hang";
+    }
 }

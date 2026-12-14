@@ -106,4 +106,23 @@ public class DonHangService {
         dh.setTrangThai(trangThaiMoi);
         donHangRepo.save(dh);
     }
+
+    // Lấy danh sách đơn hàng của riêng 1 tài khoản khách hàng
+    public List<DonHang> layDonHangCuaTaiKhoan(Long taiKhoanId) {
+        return donHangRepo.findByTaiKhoanIdOrderByNgayDatDesc(taiKhoanId);
+    }
+
+    // Khách hàng tự hủy đơn (chỉ cho hủy đơn của chính mình và đang CHO_XAC_NHAN)
+    @Transactional
+    public boolean khachHuyDonHang(Long donHangId, Long taiKhoanId) {
+        DonHang dh = donHangRepo.findById(donHangId).orElse(null);
+        if (dh == null || dh.getTaiKhoan() == null || !dh.getTaiKhoan().getId().equals(taiKhoanId)) {
+            return false;
+        }
+        if (!"CHO_XAC_NHAN".equals(dh.getTrangThai())) {
+            return false;
+        }
+        capNhatTrangThai(donHangId, "DA_HUY");
+        return true;
+    }
 }

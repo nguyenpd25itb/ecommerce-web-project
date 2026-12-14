@@ -10,6 +10,7 @@ import vn.udn.vku.webbanquanao.repository.BienTheSanPhamRepo;
 import vn.udn.vku.webbanquanao.repository.DanhMucRepo;
 import vn.udn.vku.webbanquanao.repository.SanPhamRepo;
 
+import java.util.Collections;
 import java.util.List;
 
 @Service
@@ -19,6 +20,7 @@ public class SanPhamService {
     private final SanPhamRepo sanPhamRepo;
     private final DanhMucRepo danhMucRepo;
     private final BienTheSanPhamRepo bienTheRepo;
+
     public List<SanPham> timKiemVaLocSanPham(Long danhMucId, String tuKhoa) {
         List<SanPham> danhSach = sanPhamRepo.findAll();
 
@@ -47,6 +49,16 @@ public class SanPhamService {
 
     public List<BienTheSanPham> layDanhSachBienThe(Long sanPhamId) {
         return bienTheRepo.findBySanPhamId(sanPhamId);
+    }
+
+    public List<SanPham> laySanPhamLienQuan(SanPham sanPham) {
+        if (sanPham == null || sanPham.getDanhMuc() == null) {
+            return Collections.emptyList();
+        }
+        return sanPhamRepo.findTop4ByDanhMucIdAndIdNot(
+                sanPham.getDanhMuc().getId(),
+                sanPham.getId()
+        );
     }
 
     @Transactional

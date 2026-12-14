@@ -23,6 +23,7 @@ public class SanPhamController {
 
         model.addAttribute("sanPham", sanPham);
         model.addAttribute("danhSachBienThe", sanPhamService.layDanhSachBienThe(id));
+        model.addAttribute("sanPhamLienQuan", sanPhamService.laySanPhamLienQuan(sanPham));
         return "chi-tiet-san-pham";
     }
 }

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Đặt Hàng Thành Công - VKU Fashion</title>
+    <title>Đặt Hàng Thành Công - ChuotTrang Fake Shop</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body class="bg-light">
@@ -11,7 +11,7 @@
 <div class="container my-5">
     <div class="card border-0 shadow-sm rounded-4 p-5 text-center bg-white mx-auto" style="max-width: 600px;">
         <h2 class="fw-bold text-success mb-2">Đặt Hàng Thành Công!</h2>
-        <p class="text-muted mb-4">Cảm ơn bạn đã đặt hàng tại VKU Fashion. Đơn hàng của bạn đã được lưu vào hệ thống.</p>
+        <p class="text-muted mb-4">Cảm ơn bạn đã đặt hàng tại ChuotTrang Fake Shop. Đơn hàng của bạn đã được lưu vào hệ thống.</p>
 
         <div class="text-start bg-light p-3 rounded-3 mb-4 small" th:if="${donHang != null}">
             <div class="mb-1"><strong>Mã đơn hàng:</strong> <span th:text="${donHang.id}">#</span></div>
@@ -24,7 +24,10 @@
             </div>
         </div>
 
-        <a th:href="@{/}" class="btn btn-dark px-4 py-2">Quay về trang chủ</a>
+        <div class="d-flex justify-content-center gap-2">
+            <a th:href="@{/}" class="btn btn-dark px-4 py-2">Quay về trang chủ</a>
+            <a th:if="${session.USER_LOGIN != null}" th:href="@{/don-hang-cua-toi}" class="btn btn-outline-dark px-4 py-2">Xem đơn mua</a>
+        </div>
     </div>
 </div>
 
